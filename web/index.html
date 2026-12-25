@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://*.openifc.example; worker-src 'self' blob:">
+<title>OpenIFC</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-theme="light" data-state="empty">
+<canvas id="view" tabindex="0" aria-label="3D model" data-t="aria-label"></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="marks"></div>
+
+<header id="title" class="hud">
+  <span class="badge">IFC</span><b>OpenIFC</b><i class="sep"></i><span id="models"></span>
+  <button class="btn" id="open" data-tip="Open IFC  Ctrl+O" data-t="data-tip"></button>
+</header>
+<label id="search" class="hud"><span data-icon="search"></span><input id="q" type="search" placeholder="Search name, class or GUID" data-t="placeholder" autocomplete="off" spellcheck="false"><kbd>Ctrl F</kbd></label>
+<div id="win" class="hud"></div>
+
+<div id="left">
+<button id="treeShow" class="hud ic solo" data-tip="Structure" data-t="data-tip"></button>
+<aside id="tree" class="hud panel" aria-label="Model structure" data-t="aria-label">
+  <div class="head"><div class="seg" id="mode"></div><button class="ic" id="treeHide" data-tip="Collapse" data-t="data-tip"></button></div>
+  <div class="body" id="rows" role="tree"></div>
+</aside>
+<aside id="color" class="hud panel" aria-label="Color by property" data-t="aria-label"></aside>
+</div>
+
+<aside id="props" class="hud panel" aria-label="Properties" data-t="aria-label"></aside>
+<div id="cube" aria-label="Orientation" data-t="aria-label"><div id="cubeIn"></div></div>
+
+<div id="tag" class="hud"></div>
+<div id="cutbar" class="hud"></div>
+<nav id="dock" class="hud" aria-label="Tools" data-t="aria-label"></nav>
+<div id="read"></div>
+<div id="units" class="seg hud"></div>
+
+<section id="empty">
+  <div class="drop"><span class="badge big">IFC</span><h1 data-t="text">Drop an IFC here</h1><p><span data-t="text">or </span><button class="link" id="open2" data-t="text">choose a file</button><span data-t="text">. Several models can be open together.</span></p>
+  <h2 id="recentH" data-t="text" hidden>Recent</h2><div id="recent"></div></div>
+  <p class="credit"><span data-t="text">IFC reading and 3D with libraries by </span><a href="https://thatopen.com" target="_blank" rel="noopener">That Open Company</a></p>
+</section>
+<section id="load" class="hud"><div class="lh"><b id="ln"></b><span id="lp" class="mono"></span></div><div class="bar"><i id="lb"></i></div><div id="ls" class="muted"></div></section>
+<div id="toast" class="hud" role="alert"></div>
+<div id="tip" role="tooltip"></div>
+<input type="file" id="file" accept=".ifc" multiple hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

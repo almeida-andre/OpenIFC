@@ -1,0 +1,2 @@
+@thatopen/fragments 3.6.2, by That Open Company. MIT licence, as declared in its package.json.
+https://github.com/ThatOpen/engine_fragment
